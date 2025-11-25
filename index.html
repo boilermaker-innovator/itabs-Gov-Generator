@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iTabs Generator - Make Government Data Accessible</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+        background: #f5f7fa;
+        line-height: 1.5;
+    }
+
+    /* Compact Hero */
+    .hero {
+        background: linear-gradient(135deg, #2C5F8D 0%, #1a3a52 100%);
+        color: white;
+        text-align: center;
+        padding: 40px 20px 30px 20px;
+    }
+    
+    .hero h1 {
+        font-size: 2.2em;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+    
+    .hero p {
+        font-size: 1.15em;
+        opacity: 0.95;
+    }
+
+    .gov-badge {
+        background: #4CAF50;
+        color: white;
+        padding: 4px 10px;
+        border-radius: 15px;
+        font-size: 0.45em;
+        font-weight: bold;
+        margin-left: 8px;
+        vertical-align: middle;
+    }
+
+    /* Compact Container */
+    .container {
+        max-width: 900px;
+        margin: -15px auto 30px auto;
+        padding: 0 20px;
+    }
+
+    /* Compact Instructions */
+    .instruction-box {
+        background: white;
+        border-left: 4px solid #2C5F8D;
+        padding: 15px 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .instruction-box h3 {
+        color: #2C5F8D;
+        margin-bottom: 12px;
+        font-size: 1.2em;
+    }
+
+    .instruction-box ol {
+        margin-left: 20px;
+        color: #333;
+        line-height: 1.6;
+    }
+
+    .instruction-box li {
+        margin-bottom: 8px;
+    }
+
+    .instruction-box a {
+        color: #2C5F8D;
+        font-weight: bold;
+    }
+
+    /* Compact Form Sections */
+    .form-section {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .form-section h2 {
+        color: #2C5F8D;
+        margin-bottom: 15px;
+        font-size: 1.5em;
+        border-bottom: 2px solid #2C5F8D;
+        padding-bottom: 8px;
+    }
+
+    .ai-section {
+        background: linear-gradient(135deg, #E8F4F8 0%, #F0F8FF 100%);
+        border: 2px solid #2C5F8D;
+    }
+
+    /* Compact Form Groups */
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #333;
+        font-size: 0.95em;
+    }
+    
+    input[type="text"],
+    input[type="url"],
+    input[type="file"],
+    input[type="password"],
+    textarea,
+    select {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        font-family: Arial, sans-serif;
+        transition: border-color 0.3s;
+    }
+
+    input[type="text"]:focus,
+    input[type="url"]:focus,
+    input[type="password"]:focus,
+    textarea:focus {
+        outline: none;
+        border-color: #2C5F8D;
+    }
+    
+    textarea {
+        min-height: 70px;
+        resize: vertical;
+    }
+
+    textarea.prompt-area {
+        background: #f8f9fa;
+        font-family: 'Courier New', monospace;
+        font-size: 13px;
+    }
+    
+    small {
+        color: #666;
+        display: block;
+        margin-top: 4px;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .success-indicator {
+        color: #28a745;
+        font-weight: 600;
+    }
+
+    .file-status {
+        color: #28a745;
+        font-size: 12px;
+        margin-top: 6px;
+        display: none;
+        font-weight: 600;
+    }
+
+    .file-status.show {
+        display: block;
+    }
+    
+    .or-divider {
+        text-align: center;
+        margin: 12px 0;
+        color: #999;
+        font-style: italic;
+        font-weight: 600;
+        position: relative;
+        font-size: 13px;
+    }
+
+    .or-divider::before,
+    .or-divider::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 42%;
+        height: 1px;
+        background: #ddd;
+    }
+
+    .or-divider::before {
+        left: 0;
+    }
+
+    .or-divider::after {
+        right: 0;
+    }
+
+    /* Compact Additional Images */
+    .additional-images {
+        margin-top: 15px;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        border: 2px dashed #ddd;
+    }
+
+    .additional-images h4 {
+        color: #2C5F8D;
+        margin-bottom: 10px;
+        font-size: 1em;
+    }
+
+    .image-input-group {
+        margin-bottom: 15px;
+        padding: 12px;
+        background: white;
+        border-radius: 8px;
+        border: 2px solid #e0e0e0;
+        position: relative;
+    }
+
+    .image-input-group label {
+        color: #2C5F8D;
+        font-size: 0.9em;
+    }
+
+    .btn-remove-image {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        padding: 4px 10px;
+        background: #f44336;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: bold;
+        transition: all 0.3s;
+    }
+
+    .btn-remove-image:hover {
+        background: #da190b;
+    }
+
+    .btn-add-image {
+        width: 100%;
+        padding: 10px;
+        background: #2C5F8D;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: bold;
+        transition: all 0.3s;
+        margin-top: 8px;
+    }
+
+    .btn-add-image:hover {
+        background: #1a3a52;
+    }
+
+    .btn-add-image:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .image-count {
+        text-align: center;
+        color: #2C5F8D;
+        font-weight: 600;
+        margin-top: 8px;
+        font-size: 13px;
+    }
+    
+    /* Compact Buttons */
+    .button-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 15px;
+    }
+    
+    button {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: bold;
+        transition: all 0.3s;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+    }
+
+    button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+    
+    .btn-ai-generate {
+        background: linear-gradient(135deg, #2C5F8D 0%, #1a3a52 100%);
+        color: white;
+        flex: 1;
+        font-size: 16px;
+    }
+
+    .btn-ai-generate:hover:not(:disabled) {
+        background: linear-gradient(135deg, #1a3a52 0%, #0f2235 100%);
+    }
+    
+    .btn-generate {
+        background: #4CAF50;
+        color: white;
+        flex: 1;
+    }
+    
+    .btn-generate:hover:not(:disabled) {
+        background: #45a049;
+    }
+    
+    .btn-clear {
+        background: #f44336;
+        color: white;
+    }
+    
+    .btn-clear:hover {
+        background: #da190b;
+    }
+    
+    .btn-copy {
+        background: #2196F3;
+        color: white;
+        width: 100%;
+    }
+    
+    .btn-copy:hover {
+        background: #0b7dda;
+    }
+
+    /* Compact Loading */
+    .loading {
+        display: none;
+        text-align: center;
+        padding: 20px;
+        color: #666;
+    }
+
+    .loading.active {
+        display: block;
+    }
+
+    .loading-spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #2C5F8D;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 12px;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Messages */
+    .error-message {
+        background: #f8d7da;
+        border: 2px solid #f5c6cb;
+        color: #721c24;
+        padding: 12px;
+        border-radius: 6px;
+        margin-top: 12px;
+        display: none;
+        font-size: 14px;
+    }
+
+    .error-message.active {
+        display: block;
+    }
+
+    .success-message {
+        display: none;
+        background: #4CAF50;
+        color: white;
+        padding: 10px;
+        border-radius: 6px;
+        margin-top: 12px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 14px;
+    }
+    
+    .success-message.active {
+        display: block;
+    }
+
+    /* Compact Preview */
+    .preview-section {
+        display: none;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    
+    .preview-section.active {
+        display: block;
+    }
+
+    .preview-section h2 {
+        color: #2C5F8D;
+        margin-bottom: 8px;
+        font-size: 1.6em;
+    }
+
+    .preview-subtitle {
+        color: #666;
+        margin-bottom: 20px;
+        font-size: 1em;
+    }
+
+    /* Example Card */
+    .example-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        transition: all 0.3s ease;
+        max-width: 500px;
+        margin: 0 auto 25px auto;
+    }
+
+    .example-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    }
+
+    /* Carousel */
+    .image-container {
+        position: relative;
+        width: 100%;
+        height: 320px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #2C5F8D 0%, #1a3a52 100%);
+        cursor: pointer;
+    }
+
+    .carousel-wrapper {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .carousel-track {
+        display: flex;
+        transition: transform 0.4s ease;
+        height: 100%;
+    }
+
+    .carousel-slide {
+        min-width: 100%;
+        height: 100%;
+        position: relative;
+    }
+
+    .preview-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .preview-overlay {
+        position: absolute;
+        color: white;
+        font-weight: bold;
+        font-size: 16px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        padding: 8px;
+        z-index: 10;
+        display: none;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        width: 90%;
+    }
+    
+    .preview-overlay.show {
+        display: block;
+    }
+    
+    .preview-overlay.top {
+        top: 10px;
+    }
+    
+    .preview-overlay.center {
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+    
+    .preview-overlay.bottom {
+        bottom: 10px;
+    }
+
+    .carousel-indicators {
+        position: absolute;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 6px;
+        z-index: 15;
+    }
+
+    .carousel-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 2px solid white;
+    }
+
+    .carousel-dot.active {
+        background: white;
+        width: 10px;
+        height: 10px;
+    }
+
+    .image-counter {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: bold;
+        z-index: 15;
+    }
+
+    .itabs-button {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 42px;
+        height: 42px;
+        background: rgba(255, 255, 255, 0.95);
+        color: #2C5F8D;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 22px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+        border: 3px solid white;
+        z-index: 20;
+    }
+    
+    .itabs-button:hover {
+        transform: scale(1.15);
+        box-shadow: 0 6px 25px rgba(44, 95, 141, 0.5);
+        background: white;
+    }
+
+    .card-content {
+        padding: 20px;
+        text-align: center;
+    }
+
+    .card-title {
+        font-size: 1.2em;
+        color: #2d3748;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    .card-description {
+        color: #718096;
+        font-size: 0.95em;
+        line-height: 1.6;
+    }
+
+    /* Modal Popup */
+    .itabs-popup {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        animation: fadeIn 0.3s ease;
+    }
+
+    .itabs-popup.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    .popup-content {
+        position: relative;
+        background-color: white;
+        padding: 0;
+        border-radius: 15px;
+        width: 90%;
+        max-width: 600px;
+        max-height: 80vh;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        animation: slideIn 0.3s ease;
+        overflow: hidden;
+    }
+    
+    @keyframes slideIn {
+        from {
+            transform: translateY(-50px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+    
+    .modal-header {
+        background: linear-gradient(135deg, #2C5F8D 0%, #1a3a52 100%);
+        color: white;
+        padding: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .modal-header h3 {
+        margin: 0;
+        font-size: 1.6em;
+    }
+    
+    .close {
+        color: white;
+        font-size: 35px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        line-height: 1;
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: none;
+        border: none;
+        padding: 0;
+    }
+    
+    .close:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: rotate(90deg);
+    }
+    
+    .modal-body {
+        padding: 25px;
+        max-height: calc(80vh - 100px);
+        overflow-y: auto;
+    }
+    
+    .modal-body h4 {
+        color: #2C5F8D;
+        font-size: 1.2em;
+        margin-bottom: 10px;
+        margin-top: 20px;
+    }
+    
+    .modal-body h4:first-child {
+        margin-top: 0;
+    }
+    
+    .modal-body p {
+        color: #4a5568;
+        font-size: 1em;
+        line-height: 1.7;
+        margin-bottom: 12px;
+    }
+
+    .popup-button {
+        display: block;
+        margin: 20px 25px;
+        padding: 12px;
+        background: #4CAF50;
+        color: white;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 1em;
+        transition: all 0.3s;
+    }
+    
+    .popup-button:hover {
+        background: #45a049;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+    }
+
+    /* Compact Code Section */
+    .code-section {
+        margin-top: 25px;
+    }
+
+    .code-section h3 {
+        color: #2C5F8D;
+        margin-bottom: 8px;
+        font-size: 1.3em;
+    }
+
+    .code-instruction {
+        color: #666;
+        margin-bottom: 12px;
+        font-size: 0.95em;
+    }
+    
+    .code-box {
+        background: #2d3748;
+        color: #e2e8f0;
+        border-radius: 8px;
+        padding: 15px;
+        font-family: 'Courier New', monospace;
+        font-size: 12px;
+        max-height: 350px;
+        overflow-y: auto;
+        margin-bottom: 12px;
+        word-wrap: break-word;
+        white-space: pre-wrap;
+        line-height: 1.4;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: 1.8em;
+        }
+        
+        .hero p {
+            font-size: 1em;
+        }
+
+        .form-section {
+            padding: 15px;
+        }
+
+        .button-group {
+            flex-direction: column;
+        }
+
+        button {
+            width: 100%;
+        }
+
+        .image-container {
+            height: 250px;
+        }
+
+        .itabs-button {
+            width: 38px;
+            height: 38px;
+            font-size: 20px;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Compact Hero -->
+    <div class="hero">
+        <h1>iTabs Generator<span class="gov-badge">CIVIC TECH</span></h1>
+        <p>Make Government Data Accessible to Everyone</p>
+    </div>
+
+```
+<!-- Main Container -->
+<div class="container">
+    <!-- Compact Instructions -->
+    <div class="instruction-box">
+        <h3>🏛️ Perfect for Government & Public Sector:</h3>
+        <ol>
+            <li>Get FREE Google API key: <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com/app/apikey</a></li>
+            <li>Paste your government page URL (health data, budget reports, grant programs)</li>
+            <li>Upload dashboard images or screenshots</li>
+            <li>AI generates simple explanations in 30 seconds</li>
+            <li>Copy code and make your data accessible!</li>
+        </ol>
+    </div>
+
+    <!-- AI Generation Section -->
+    <div class="form-section ai-section">
+        <h2>✨ AI Content Generator</h2>
+        
+        <div class="form-group">
+            <label for="campaignUrl">📎 Government/Data Page URL:</label>
+            <input type="url" id="campaignUrl" value="https://ww2.health.wa.gov.au/Articles/A_E/Coronavirus/COVID19-statistics" placeholder="https://your-government-site.com">
+            <small><span class="success-indicator">✅ WA Health COVID-19 Data (example)</span></small>
+        </div>
+
+        <div class="form-group">
+            <label for="aiPrompt">🤖 AI Instructions:</label>
+            <textarea id="aiPrompt" class="prompt-area" placeholder="Tell AI how to explain the data...">Read this government page and extract key information. Write 4 short sections (2-3 sentences each) in plain English that anyone can understand - no jargon. Explain: what this data shows, why it matters to the public, how to interpret it, and what actions people can take.</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="imageUpload">🖼️ Dashboard/Data Image #1:</label>
+            <input type="file" id="imageUpload" accept="image/*">
+            <div id="uploadStatus" class="file-status">✓ Image uploaded</div>
+            
+            <div class="or-divider">OR</div>
+            
+            <input type="url" id="imageUrl" value="https://i.ibb.co/kKp5Yhd/wa-health-dashboard.jpg" placeholder="https://your-image-url.com/image.jpg">
+            <small><span class="success-indicator">✅ Sample health dashboard</span></small>
+
+            <!-- Additional Images -->
+            <div class="additional-images">
+                <h4>➕ Add More Views (Optional)</h4>
+                <small style="color: #2C5F8D; margin-bottom: 10px; display: block;">Show different data views, charts, or explanatory graphics (up to 5 total)</small>
+                <div id="additionalImagesContainer"></div>
+                <button type="button" class="btn-add-image" id="addImageBtn">+ Add Another Image</button>
+                <div class="image-count" id="imageCount"></div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="apiKey">🔑 Google API Key (FREE):</label>
+            <input type="password" id="apiKey" placeholder="Paste your FREE Google API key">
+            <small>Get instantly: <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com/app/apikey</a></small>
+        </div>
+
+        <div class="form-group">
+            <label for="imgbbKey">🖼️ ImgBB API Key (Optional):</label>
+            <input type="password" id="imgbbKey" value="59cd5b2935b5b01bc744b5b0a1d26ee0" placeholder="For automatic image hosting">
+            <small><a href="https://api.imgbb.com/" target="_blank">api.imgbb.com</a> - Hosts images so code works anywhere</small>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-ai-generate" id="aiGenerateBtn">✨ Generate with AI</button>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p id="loadingText">Reading page...</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+    </div>
+
+    <!-- Manual Edit Toggle Button -->
+    <div style="text-align: center; margin: 20px 0;">
+        <button class="btn-toggle-manual" id="toggleManualBtn" style="background: #718096; color: white; padding: 12px 30px; border: none; border-radius: 8px; cursor: pointer; font-size: 15px; font-weight: bold; transition: all 0.3s;">
+            ✍️ Edit Content Manually (Optional)
+        </button>
+    </div>
+
+    <!-- Manual Edit Section -->
+    <div class="form-section" id="manualEditSection" style="display: none;">
+        <h2>✍️ Review & Edit Content</h2>
+        
+        <div class="form-group">
+            <label for="overlayText">💬 Text Overlay (Optional):</label>
+            <input type="text" id="overlayText" placeholder="e.g., Click i to understand this data" value="Click i to understand this data">
+        </div>
+
+        <div class="form-group">
+            <label for="overlayColor">🎨 Text Color:</label>
+            <select id="overlayColor">
+                <option value="white" selected>White</option>
+                <option value="black">Black</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="overlayPosition">📍 Text Position:</label>
+            <select id="overlayPosition">
+                <option value="top">Top</option>
+                <option value="center" selected>Center</option>
+                <option value="bottom">Bottom</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="section1">❓ What does this show?</label>
+            <textarea id="section1" placeholder="AI will fill this..."></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="section2">💡 Why does this matter?</label>
+            <textarea id="section2" placeholder="AI will fill this..."></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="section3">⚙️ How do I read this?</label>
+            <textarea id="section3" placeholder="AI will fill this..."></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="section4">⭐ What can I do?</label>
+            <textarea id="section4" placeholder="AI will fill this..."></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="buttonText">🔘 Button Text:</label>
+            <input type="text" id="buttonText" value="View Full Data" placeholder="e.g., Learn More, View Report">
+        </div>
+        
+        <div class="form-group">
+            <label for="buttonLink">🔗 Button Link:</label>
+            <input type="url" id="buttonLink" placeholder="https://your-website.com">
+        </div>
+        
+        <div class="button-group">
+            <button class="btn-generate" id="generateBtn">🎨 Generate iTabs Code</button>
+            <button class="btn-clear" id="clearBtn">🔄 Clear</button>
+        </div>
+    </div>
+
+    <!-- Preview Section -->
+    <div class="preview-section" id="previewSection">
+        <h2>✨ Preview Your iTabs</h2>
+        <p class="preview-subtitle">Click the "i" button to test! <span id="previewImageInfo"></span></p>
+        
+        <div class="example-card">
+            <div class="image-container" id="imageContainer">
+                <div class="carousel-wrapper">
+                    <div class="carousel-track" id="carouselTrack"></div>
+                </div>
+                
+                <div class="carousel-indicators" id="carouselIndicators"></div>
+                <div class="image-counter" id="imageCounterDisplay">1/1</div>
+                <div class="itabs-button" id="previewItabsBtn">i</div>
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Government Data Made Clear</h3>
+                <p class="card-description">Click "i" to understand complex information instantly</p>
+            </div>
+        </div>
+        
+        <div class="code-section">
+            <h3>📋 Your iTabs Code</h3>
+            <p class="code-instruction">Copy and paste anywhere on your website:</p>
+            <div class="code-box" id="codeBox"></div>
+            <button class="btn-copy" id="copyBtn">📋 Copy Code</button>
+            <div class="success-message" id="successMessage">✅ Code copied!</div>
+        </div>
+    </div>
+</div>
+
+<!-- Popup Modal -->
+<div class="itabs-popup" id="itabsPopup">
+    <div class="popup-content">
+        <div class="modal-header">
+            <h3 id="popupTitle">Understanding Your Data</h3>
+            <button class="close" id="closeBtn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <h4>What does this show?</h4>
+            <p id="popupSection1"></p>
+            
+            <h4>Why does this matter?</h4>
+            <p id="popupSection2"></p>
+            
+            <h4>How do I read this?</h4>
+            <p id="popupSection3"></p>
+            
+            <h4>What can I do?</h4>
+            <p id="popupSection4"></p>
+            
+            <a href="#" id="popupButton" class="popup-button" target="_blank">View Full Data</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Global variables
+    let uploadedImageData = null;
+    let additionalImageCount = 0;
+    const MAX_IMAGES = 5;
+    let previewCarouselIndex = 0;
+    let previewImages = [];
+    let touchStartX = 0;
+    let touchEndX = 0;
+    let additionalUploadedImages = {};
+
+    // DOM Ready
+    document.addEventListener('DOMContentLoaded', function() {
+        const generateBtn = document.getElementById('generateBtn');
+        const aiGenerateBtn = document.getElementById('aiGenerateBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const previewItabsBtn = document.getElementById('previewItabsBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const itabsPopup = document.getElementById('itabsPopup');
+        const imageUpload = document.getElementById('imageUpload');
+        const imageUrl = document.getElementById('imageUrl');
+        const uploadStatus = document.getElementById('uploadStatus');
+        const addImageBtn = document.getElementById('addImageBtn');
+        const toggleManualBtn = document.getElementById('toggleManualBtn');
+        const manualEditSection = document.getElementById('manualEditSection');
+        
+        generateBtn.addEventListener('click', generatePreview);
+        aiGenerateBtn.addEventListener('click', aiGenerate);
+        clearBtn.addEventListener('click', clearForm);
+        copyBtn.addEventListener('click', copyCode);
+        previewItabsBtn.addEventListener('click', openPopup);
+        closeBtn.addEventListener('click', closePopup);
+        addImageBtn.addEventListener('click', addImage);
+        
+        // Toggle manual edit section
+        toggleManualBtn.addEventListener('click', function() {
+            if (manualEditSection.style.display === 'none') {
+                manualEditSection.style.display = 'block';
+                toggleManualBtn.textContent = '▲ Hide Manual Editor';
+                manualEditSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                manualEditSection.style.display = 'none';
+                toggleManualBtn.textContent = '✍️ Edit Content Manually (Optional)';
+            }
+        });
+        
+        const carouselWrapper = document.querySelector('.carousel-wrapper');
+        carouselWrapper.addEventListener('touchstart', handleTouchStart, false);
+        carouselWrapper.addEventListener('touchend', handleTouchEnd, false);
+        
+        imageUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    uploadedImageData = event.target.result;
+                    uploadStatus.textContent = '⏳ Uploading to ImgBB...';
+                    uploadStatus.classList.add('show');
+                    
+                    const imgbbKey = document.getElementById('imgbbKey').value.trim();
+                    if (imgbbKey) {
+                        uploadToImgBB(file, imgbbKey);
+                    } else {
+                        uploadStatus.textContent = '✓ Loaded (add ImgBB key to host online)';
+                        uploadStatus.style.color = '#ffc107';
+                    }
+                    
+                    document.getElementById('imageUrl').value = '';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                alert('Please select a valid image file');
+                imageUpload.value = '';
+            }
+        });
+
+        imageUrl.addEventListener('input', function() {
+            if (imageUrl.value.trim() !== '') {
+                imageUpload.value = '';
+                uploadedImageData = null;
+                uploadStatus.classList.remove('show');
+            }
+        });
+        
+        itabsPopup.addEventListener('click', function(e) {
+            if (e.target === itabsPopup) {
+                closePopup();
+            }
+        });
+
+        updateImageCount();
+    });
+
+    function handleTouchStart(e) {
+        touchStartX = e.changedTouches[0].screenX;
+    }
+
+    function handleTouchEnd(e) {
+        touchEndX = e.changedTouches[0].screenX;
+        if (touchEndX < touchStartX - 50) moveCarousel(1);
+        if (touchEndX > touchStartX + 50) moveCarousel(-1);
+    }
+
+    function addImage() {
+        if (additionalImageCount >= MAX_IMAGES - 1) {
+            alert('Maximum ' + MAX_IMAGES + ' images allowed');
+            return;
+        }
+
+        additionalImageCount++;
+        const imageNum = additionalImageCount + 1;
+        
+        const container = document.getElementById('additionalImagesContainer');
+        const div = document.createElement('div');
+        div.className = 'image-input-group';
+        div.setAttribute('data-image-number', imageNum);
+        div.innerHTML = `
+            <button type="button" class="btn-remove-image">✕</button>
+            <label>🖼️ Image #${imageNum}:</label>
+            <input type="file" class="additional-image-upload" accept="image/*" data-image-number="${imageNum}">
+            <div class="file-status" id="uploadStatus${imageNum}"></div>
+            <div class="or-divider">OR</div>
+            <input type="url" class="additional-image-url" placeholder="https://image-url.com/image${imageNum}.jpg" data-image-number="${imageNum}">
+        `;
+        
+        container.appendChild(div);
+        
+        div.querySelector('.btn-remove-image').addEventListener('click', function() {
+            removeImage(this, imageNum);
+        });
+        
+        div.querySelector('.additional-image-upload').addEventListener('change', function() {
+            handleAdditionalImageUpload(this);
+        });
+        
+        div.querySelector('.additional-image-url').addEventListener('input', function() {
+            if (this.value.trim() !== '') {
+                div.querySelector('.additional-image-upload').value = '';
+                div.querySelector('.file-status').classList.remove('show');
+                delete additionalUploadedImages[imageNum];
+            }
+        });
+        
+        updateImageCount();
+        updateAddButtonState();
+    }
+
+    function removeImage(button, num) {
+        button.parentElement.remove();
+        delete additionalUploadedImages[num];
+        additionalImageCount--;
+        updateImageCount();
+        updateAddButtonState();
+        renumberImages();
+    }
+
+    function handleAdditionalImageUpload(input) {
+        const file = input.files[0];
+        const imageNum = input.getAttribute('data-image-number');
+        const statusDiv = document.getElementById('uploadStatus' + imageNum);
+        const inputGroup = input.closest('.image-input-group');
+        const urlInput = inputGroup.querySelector('.additional-image-url');
+        
+        if (file && file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                additionalUploadedImages[imageNum] = event.target.result;
+                statusDiv.textContent = '⏳ Uploading...';
+                statusDiv.classList.add('show');
+                
+                const imgbbKey = document.getElementById('imgbbKey').value.trim();
+                if (imgbbKey) {
+                    uploadAdditionalToImgBB(file, imgbbKey, imageNum, statusDiv, urlInput);
+                } else {
+                    statusDiv.textContent = '✓ Loaded';
+                    statusDiv.style.color = '#ffc107';
+                }
+                
+                urlInput.value = '';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            alert('Please select a valid image file');
+            input.value = '';
+        }
+    }
+
+    async function uploadAdditionalToImgBB(file, apiKey, imageNum, statusDiv, urlInput) {
+        try {
+            const formData = new FormData();
+            formData.append('image', file);
+            
+            const response = await fetch('https://api.imgbb.com/1/upload?key=' + apiKey, {
+                method: 'POST',
+                body: formData
+            });
+            
+            if (!response.ok) throw new Error('Upload failed');
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                urlInput.value = data.data.url;
+                delete additionalUploadedImages[imageNum];
+                statusDiv.textContent = '✓ Uploaded!';
+                statusDiv.style.color = '#28a745';
+            } else {
+                throw new Error('API error');
+            }
+        } catch (error) {
+            statusDiv.textContent = '⚠️ Loaded locally';
+            statusDiv.style.color = '#ffc107';
+        }
+    }
+
+    function renumberImages() {
+        const groups = document.querySelectorAll('.image-input-group');
+        groups.forEach((group, index) => {
+            const imageNum = index + 2;
+            group.setAttribute('data-image-number', imageNum);
+            group.querySelector('label').textContent = '🖼️ Image #' + imageNum + ':';
+            group.querySelector('.additional-image-upload').setAttribute('data-image-number', imageNum);
+            group.querySelector('.additional-image-url').setAttribute('data-image-number', imageNum);
+            group.querySelector('.file-status').id = 'uploadStatus' + imageNum;
+        });
+    }
+
+    function updateImageCount() {
+        const countDiv = document.getElementById('imageCount');
+        const totalImages = additionalImageCount + 1;
+        countDiv.textContent = additionalImageCount > 0 ? '📸 Total: ' + totalImages + ' image' + (totalImages > 1 ? 's' : '') : '';
+    }
+
+    function updateAddButtonState() {
+        const addBtn = document.getElementById('addImageBtn');
+        if (additionalImageCount >= MAX_IMAGES - 1) {
+            addBtn.disabled = true;
+            addBtn.textContent = '✓ Maximum ' + MAX_IMAGES + ' Images';
+        } else {
+            addBtn.disabled = false;
+            addBtn.textContent = '+ Add Another Image';
+        }
+    }
+
+    function getAllImageUrls() {
+        const images = [];
+        
+        const imageUrlInput = document.getElementById('imageUrl');
+        if (imageUrlInput.value.trim() !== '') {
+            images.push(imageUrlInput.value.trim());
+        } else if (uploadedImageData) {
+            images.push(uploadedImageData);
+        }
+        
+        const additionalGroups = document.querySelectorAll('.image-input-group');
+        additionalGroups.forEach(group => {
+            const imageNum = group.getAttribute('data-image-number');
+            const urlInput = group.querySelector('.additional-image-url');
+            
+            if (urlInput.value.trim() !== '') {
+                images.push(urlInput.value.trim());
+            } else if (additionalUploadedImages[imageNum]) {
+                images.push(additionalUploadedImages[imageNum]);
+            }
+        });
+        
+        return images;
+    }
+
+    function buildCarousel(images, overlayText, overlayPosition, overlayColor) {
+        const track = document.getElementById('carouselTrack');
+        const indicators = document.getElementById('carouselIndicators');
+        
+        track.innerHTML = '';
+        indicators.innerHTML = '';
+        
+        images.forEach((imgSrc, index) => {
+            const slide = document.createElement('div');
+            slide.className = 'carousel-slide';
+            
+            const img = document.createElement('img');
+            img.className = 'preview-image';
+            img.src = imgSrc;
+            img.alt = 'View ' + (index + 1);
+            
+            slide.appendChild(img);
+            
+            if (index === 0 && overlayText.trim() !== '') {
+                const overlay = document.createElement('div');
+                overlay.className = 'preview-overlay show ' + overlayPosition;
+                overlay.style.color = overlayColor;
+                overlay.textContent = overlayText;
+                slide.appendChild(overlay);
+            }
+            
+            track.appendChild(slide);
+            
+            const dot = document.createElement('div');
+            dot.className = 'carousel-dot' + (index === 0 ? ' active' : '');
+            dot.addEventListener('click', () => goToSlide(index));
+            indicators.appendChild(dot);
+        });
+        
+        previewImages = images;
+        previewCarouselIndex = 0;
+        updateCarouselDisplay();
+    }
+
+    function moveCarousel(direction) {
+        if (previewImages.length <= 1) return;
+        
+        previewCarouselIndex += direction;
+        
+        if (previewCarouselIndex < 0) {
+            previewCarouselIndex = previewImages.length - 1;
+        } else if (previewCarouselIndex >= previewImages.length) {
+            previewCarouselIndex = 0;
+        }
+        
+        updateCarouselDisplay();
+    }
+
+    function goToSlide(index) {
+        previewCarouselIndex = index;
+        updateCarouselDisplay();
+    }
+
+    function updateCarouselDisplay() {
+        const track = document.getElementById('carouselTrack');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const counter = document.getElementById('imageCounterDisplay');
+        
+        track.style.transform = 'translateX(-' + (previewCarouselIndex * 100) + '%)';
+        
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === previewCarouselIndex);
+        });
+        
+        counter.textContent = (previewCarouselIndex + 1) + '/' + previewImages.length;
+        
+        if (previewImages.length <= 1) {
+            document.getElementById('carouselIndicators').style.display = 'none';
+            counter.style.display = 'none';
+        } else {
+            document.getElementById('carouselIndicators').style.display = 'flex';
+            counter.style.display = 'block';
+        }
+    }
+
+    async function uploadToImgBB(file, apiKey) {
+        const uploadStatus = document.getElementById('uploadStatus');
+        
+        try {
+            const formData = new FormData();
+            formData.append('image', file);
+            
+            const response = await fetch('https://api.imgbb.com/1/upload?key=' + apiKey, {
+                method: 'POST',
+                body: formData
+            });
+            
+            if (!response.ok) throw new Error('Upload failed');
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                document.getElementById('imageUrl').value = data.data.url;
+                uploadedImageData = null;
+                uploadStatus.textContent = '✓ Uploaded to ImgBB!';
+                uploadStatus.style.color = '#28a745';
+            } else {
+                throw new Error('API error');
+            }
+        } catch (error) {
+            uploadStatus.textContent = '⚠️ Loaded locally';
+            uploadStatus.style.color = '#ffc107';
+        }
+    }
+
+    async function aiGenerate() {
+        const campaignUrl = document.getElementById('campaignUrl').value.trim();
+        const apiKey = document.getElementById('apiKey').value.trim();
+        const aiPrompt = document.getElementById('aiPrompt').value.trim();
+        const errorMessage = document.getElementById('errorMessage');
+        const loading = document.getElementById('loading');
+        const loadingText = document.getElementById('loadingText');
+        const aiGenerateBtn = document.getElementById('aiGenerateBtn');
+
+        if (!campaignUrl) {
+            showError('Please enter a page URL');
+            return;
+        }
+
+        if (!apiKey) {
+            showError('Please enter your Google API key');
+            return;
+        }
+
+        errorMessage.classList.remove('active');
+        loading.classList.add('active');
+        aiGenerateBtn.disabled = true;
+
+        try {
+            loadingText.textContent = '📖 Reading page...';
+            const jinaUrl = 'https://r.jina.ai/' + campaignUrl;
+            const jinaResponse = await fetch(jinaUrl);
+            const pageContent = await jinaResponse.text();
+
+            loadingText.textContent = '✨ AI writing content...';
+            
+            const geminiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + apiKey;
+            
+            const fullPrompt = aiPrompt + '\n\nPage Content:\n' + pageContent.substring(0, 4000) + '\n\nRespond in JSON:\n{\n  "section1": "What this shows",\n  "section2": "Why it matters",\n  "section3": "How to read it",\n  "section4": "What to do",\n  "buttonText": "Short CTA",\n  "buttonLink": "' + campaignUrl + '"\n}';
+            
+            const geminiResponse = await fetch(geminiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: fullPrompt }] }]
+                })
+            });
+
+            if (!geminiResponse.ok) {
+                const errorData = await geminiResponse.json();
+                throw new Error('API error: ' + (errorData.error?.message || geminiResponse.statusText));
+            }
+
+            const geminiData = await geminiResponse.json();
+            const responseText = geminiData.candidates[0].content.parts[0].text;
+            
+            const jsonMatch = responseText.match(/\{[\s\S]*\}/);
+            if (!jsonMatch) throw new Error('Could not parse response');
+            
+            const aiContent = JSON.parse(jsonMatch[0]);
+
+            document.getElementById('section1').value = aiContent.section1;
+            document.getElementById('section2').value = aiContent.section2;
+            document.getElementById('section3').value = aiContent.section3;
+            document.getElementById('section4').value = aiContent.section4;
+            document.getElementById('buttonText').value = aiContent.buttonText;
+            document.getElementById('buttonLink').value = aiContent.buttonLink;
+
+            loading.classList.remove('active');
+            aiGenerateBtn.disabled = false;
+            
+            // Auto-show the manual edit section after AI generation
+            const manualEditSection = document.getElementById('manualEditSection');
+            const toggleManualBtn = document.getElementById('toggleManualBtn');
+            manualEditSection.style.display = 'block';
+            toggleManualBtn.textContent = '▲ Hide Manual Editor';
+            
+            manualEditSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            setTimeout(() => {
+                alert('✨ Content generated! Review below and click "Generate iTabs Code"');
+            }, 500);
+
+        } catch (error) {
+            loading.classList.remove('active');
+            aiGenerateBtn.disabled = false;
+            showError('Error: ' + error.message);
+        }
+    }
+
+    function showError(message) {
+        const errorMessage = document.getElementById('errorMessage');
+        errorMessage.textContent = message;
+        errorMessage.classList.add('active');
+    }
+    
+    function generatePreview() {
+        const images = getAllImageUrls();
+
+        if (images.length === 0) {
+            alert('Please add at least one image');
+            return;
+        }
+
+        const overlayText = document.getElementById('overlayText').value;
+        const overlayPosition = document.getElementById('overlayPosition').value;
+        const overlayColor = document.getElementById('overlayColor').value;
+        const section1 = document.getElementById('section1').value;
+        const section2 = document.getElementById('section2').value;
+        const section3 = document.getElementById('section3').value;
+        const section4 = document.getElementById('section4').value;
+        const buttonText = document.getElementById('buttonText').value;
+        const buttonLink = document.getElementById('buttonLink').value;
+
+        if (!section1 || !section2 || !section3 || !section4) {
+            alert('Please fill all sections or use AI');
+            return;
+        }
+        
+        buildCarousel(images, overlayText, overlayPosition, overlayColor);
+        
+        const previewInfo = document.getElementById('previewImageInfo');
+        if (images.length > 1) {
+            previewInfo.innerHTML = '<span style="color: #2C5F8D; font-weight: bold;">Swipe to view all ' + images.length + ' images</span>';
+        } else {
+            previewInfo.textContent = '';
+        }
+        
+        document.getElementById('popupSection1').textContent = section1;
+        document.getElementById('popupSection2').textContent = section2;
+        document.getElementById('popupSection3').textContent = section3;
+        document.getElementById('popupSection4').textContent = section4;
+        document.getElementById('popupButton').textContent = buttonText;
+        document.getElementById('popupButton').href = buttonLink || '#';
+        
+        const code = generateCode(images, overlayText, overlayPosition, overlayColor, section1, section2, section3, section4, buttonText, buttonLink);
+        document.getElementById('codeBox').textContent = code;
+        
+        document.getElementById('previewSection').classList.add('active');
+        document.getElementById('previewSection').scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    function generateCode(imageUrls, overlayText, overlayPosition, overlayColor, s1, s2, s3, s4, btnText, btnLink) {
+        const positionStyles = {
+            'top': 'top: 10px;',
+            'center': 'top: 50%; transform: translate(-50%, -50%);',
+            'bottom': 'bottom: 10px;'
+        };
+        
+        let slidesHTML = '';
+        imageUrls.forEach((url, index) => {
+            const overlayHTML = (index === 0 && overlayText.trim() !== '') 
+                ? '        <div style="position: absolute; ' + positionStyles[overlayPosition] + ' left: 50%; transform: translateX(-50%); color: ' + overlayColor + '; font-weight: bold; font-size: 16px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); padding: 8px; z-index: 10; text-align: center; width: 90%;">' + overlayText + '</div>\n'
+                : '';
+            
+            slidesHTML += '        <div style="min-width: 100%; height: 100%;">\n            <img src="' + url + '" alt="View ' + (index + 1) + '" style="width: 100%; height: 100%; object-fit: cover;">\n' + overlayHTML + '        </div>\n';
+        });
+
+        let dotsHTML = '';
+        imageUrls.forEach((_, index) => {
+            dotsHTML += '        <div class="itabs-dot" data-slide="' + index + '" style="width: 8px; height: 8px; border-radius: 50%; background: ' + (index === 0 ? 'white' : 'rgba(255,255,255,0.5)') + '; cursor: pointer; transition: all 0.3s; border: 2px solid white;"></div>\n';
+        });
+
+        const carouselControls = imageUrls.length > 1 ? '    <div style="position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 15;">\n' + dotsHTML + '    </div>\n    <div id="itabsCounter" style="position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,0.6); color: white; padding: 4px 10px; border-radius: 12px; font-size: 13px; font-weight: bold; z-index: 15;">1/' + imageUrls.length + '</div>' : '';
+
+        return '<!-- iTabs Code - Government Data Made Accessible -->\n\n<div style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.12); max-width: 500px; margin: 20px auto;">\n    <div style="position: relative; width: 100%; height: 320px; overflow: hidden; background: linear-gradient(135deg, #2C5F8D 0%, #1a3a52 100%);">\n        <div style="position: relative; width: 100%; height: 100%; overflow: hidden;">\n            <div id="itabsTrack" style="display: flex; transition: transform 0.4s ease; height: 100%;">\n' + slidesHTML + '            </div>\n        </div>\n' + carouselControls + '        <div style="position: absolute; top: 15px; right: 15px; width: 42px; height: 42px; background: rgba(255,255,255,0.95); color: #2C5F8D; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 22px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border: 3px solid white; z-index: 20;" onclick="document.getElementById(\'itabsPopup\').style.display=\'flex\'">i</div>\n    </div>\n    <div style="padding: 20px; text-align: center;">\n        <h3 style="font-size: 1.2em; color: #2d3748; margin-bottom: 8px; font-weight: 600;">Government Data Made Clear</h3>\n        <p style="color: #718096; font-size: 0.95em; line-height: 1.6;">' + (imageUrls.length > 1 ? 'Swipe to view more' : 'Click "i" to understand') + '</p>\n    </div>\n</div>\n\n<div id="itabsPopup" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); align-items: center; justify-content: center; padding: 20px;">\n    <div style="position: relative; background-color: white; border-radius: 15px; width: 90%; max-width: 600px; max-height: 80vh; box-shadow: 0 20px 60px rgba(0,0,0,0.4); overflow: hidden;">\n        <div style="background: linear-gradient(135deg, #2C5F8D 0%, #1a3a52 100%); color: white; padding: 25px; display: flex; justify-content: space-between; align-items: center;">\n            <h3 style="margin: 0; font-size: 1.6em;">Understanding Your Data</h3>\n            <button onclick="document.getElementById(\'itabsPopup\').style.display=\'none\'" style="color: white; font-size: 35px; font-weight: bold; cursor: pointer; background: none; border: none; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">&times;</button>\n        </div>\n        <div style="padding: 25px; max-height: calc(80vh - 100px); overflow-y: auto;">\n            <h4 style="color: #2C5F8D; font-size: 1.2em; margin-bottom: 10px;">What does this show?</h4>\n            <p style="color: #4a5568; font-size: 1em; line-height: 1.7; margin-bottom: 12px;">' + s1 + '</p>\n            \n            <h4 style="color: #2C5F8D; font-size: 1.2em; margin-bottom: 10px; margin-top: 20px;">Why does this matter?</h4>\n            <p style="color: #4a5568; font-size: 1em; line-height: 1.7; margin-bottom: 12px;">' + s2 + '</p>\n            \n            <h4 style="color: #2C5F8D; font-size: 1.2em; margin-bottom: 10px; margin-top: 20px;">How do I read this?</h4>\n            <p style="color: #4a5568; font-size: 1em; line-height: 1.7; margin-bottom: 12px;">' + s3 + '</p>\n            \n            <h4 style="color: #2C5F8D; font-size: 1.2em; margin-bottom: 10px; margin-top: 20px;">What can I do?</h4>\n            <p style="color: #4a5568; font-size: 1em; line-height: 1.7; margin-bottom: 12px;">' + s4 + '</p>\n            \n            <a href="' + (btnLink || '#') + '" target="_blank" style="display: block; margin: 20px 0; padding: 12px; background: #4CAF50; color: white; text-align: center; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 1em;">' + btnText + '</a>\n        </div>\n    </div>\n</div>\n\n<script>\nvar itabsCurrentSlide = 0;\nvar itabsTotalSlides = ' + imageUrls.length + ';\nvar itabsTouchStartX = 0;\nvar itabsTouchEndX = 0;\n\nfunction itabsGoToSlide(index) {\n    itabsCurrentSlide = index;\n    itabsUpdateCarousel();\n}\n\nfunction itabsUpdateCarousel() {\n    var track = document.getElementById(\'itabsTrack\');\n    var counter = document.getElementById(\'itabsCounter\');\n    var dots = document.querySelectorAll(\'.itabs-dot\');\n    \n    track.style.transform = \'translateX(-\' + (itabsCurrentSlide * 100) + \'%)\';\n    if (counter) counter.textContent = (itabsCurrentSlide + 1) + \'/\' + itabsTotalSlides;\n    \n    dots.forEach(function(dot, index) {\n        dot.style.background = index === itabsCurrentSlide ? \'white\' : \'rgba(255,255,255,0.5)\';\n    });\n}\n\nvar trackElement = document.getElementById(\'itabsTrack\');\nif (trackElement) {\n    trackElement.addEventListener(\'touchstart\', function(e) {\n        itabsTouchStartX = e.changedTouches[0].screenX;\n    });\n    \n    trackElement.addEventListener(\'touchend\', function(e) {\n        itabsTouchEndX = e.changedTouches[0].screenX;\n        if (itabsTouchEndX < itabsTouchStartX - 50) {\n            itabsCurrentSlide++;\n            if (itabsCurrentSlide >= itabsTotalSlides) itabsCurrentSlide = 0;\n            itabsUpdateCarousel();\n        }\n        if (itabsTouchEndX > itabsTouchStartX + 50) {\n            itabsCurrentSlide--;\n            if (itabsCurrentSlide < 0) itabsCurrentSlide = itabsTotalSlides - 1;\n            itabsUpdateCarousel();\n        }\n    });\n}\n\ndocument.querySelectorAll(\'.itabs-dot\').forEach(function(dot) {\n    dot.addEventListener(\'click\', function() {\n        itabsGoToSlide(parseInt(this.getAttribute(\'data-slide\')));\n    });\n});\n\ndocument.getElementById(\'itabsPopup\').addEventListener(\'click\', function(e) {\n    if (e.target.id === \'itabsPopup\') this.style.display = \'none\';\n});\n</scr' + 'ipt>';
+    }
+    
+    function clearForm() {
+        document.getElementById('campaignUrl').value = 'https://ww2.health.wa.gov.au/Articles/A_E/Coronavirus/COVID19-statistics';
+        document.getElementById('apiKey').value = '';
+        document.getElementById('aiPrompt').value = 'Read this government page and extract key information. Write 4 short sections (2-3 sentences each) in plain English that anyone can understand - no jargon. Explain: what this data shows, why it matters to the public, how to interpret it, and what actions people can take.';
+        document.getElementById('imageUpload').value = '';
+        document.getElementById('imageUrl').value = 'https://i.ibb.co/kKp5Yhd/wa-health-dashboard.jpg';
+        document.getElementById('overlayText').value = 'Click i to understand this data';
+        document.getElementById('overlayPosition').value = 'center';
+        document.getElementById('overlayColor').value = 'white';
+        document.getElementById('section1').value = '';
+        document.getElementById('section2').value = '';
+        document.getElementById('section3').value = '';
+        document.getElementById('section4').value = '';
+        document.getElementById('buttonText').value = 'View Full Data';
+        document.getElementById('buttonLink').value = '';
+        document.getElementById('previewSection').classList.remove('active');
+        document.getElementById('uploadStatus').classList.remove('show');
+        document.getElementById('errorMessage').classList.remove('active');
+        document.getElementById('additionalImagesContainer').innerHTML = '';
+        additionalImageCount = 0;
+        additionalUploadedImages = {};
+        updateImageCount();
+        updateAddButtonState();
+        uploadedImageData = null;
+        
+        // Hide manual edit section
+        document.getElementById('manualEditSection').style.display = 'none';
+        document.getElementById('toggleManualBtn').textContent = '✍️ Edit Content Manually (Optional)';
+    }
+    
+    function openPopup() {
+        document.getElementById('itabsPopup').classList.add('active');
+    }
+    
+    function closePopup() {
+        document.getElementById('itabsPopup').classList.remove('active');
+    }
+    
+    function copyCode() {
+        const codeBox = document.getElementById('codeBox');
+        const textArea = document.createElement('textarea');
+        textArea.value = codeBox.textContent;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        
+        const successMessage = document.getElementById('successMessage');
+        successMessage.classList.add('active');
+        setTimeout(() => {
+            successMessage.classList.remove('active');
+        }, 3000);
+    }
+</script>
+```
+
+</body>
+</html>
